@@ -1,0 +1,23 @@
+[
+  {
+    "run": 1,
+    "elapsed_s": 50.24324054300001,
+    "completed": 13,
+    "leg11_m": 1.44,
+    "odom_jump_count": 0
+  },
+  {
+    "run": 2,
+    "elapsed_s": 50.37925554599997,
+    "completed": 13,
+    "leg11_m": 1.41,
+    "odom_jump_count": 0
+  },
+  {
+    "run": 3,
+    "elapsed_s": 50.265392632999976,
+    "completed": 13,
+    "leg11_m": 1.41,
+    "odom_jump_count": 0
+  }
+]

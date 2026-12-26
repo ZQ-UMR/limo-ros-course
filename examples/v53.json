@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "map_geometry_version": 2,
+  "waypoints": [
+    "R00",
+    "R12",
+    "R07",
+    "R03",
+    "R01",
+    "R08",
+    "C02",
+    "C03",
+    "L11",
+    "L03",
+    "L01",
+    "L04",
+    "L12",
+    "L00"
+  ],
+  "heading_mode": "turn_then_drive",
+  "geometry_confirmed": true,
+  "target_behavior": "pass_nearby",
+  "segments": [
+    {
+      "from": "R00",
+      "to": "R12",
+      "direction": "forward",
+      "distance_m": 0.45,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        1
+      ]
+    },
+    {
+      "from": "R12",
+      "to": "R07",
+      "direction": "left",
+      "distance_m": 1.67,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "from": "R07",
+      "to": "R03",
+      "direction": "backward",
+      "distance_m": 1.38,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": "R-T1",
+      "original_segments": [
+        5
+      ]
+    },
+    {
+      "from": "R03",
+      "to": "R01",
+      "direction": "right",
+      "distance_m": 2.36,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        6,
+        7
+      ]
+    },
+    {
+      "from": "R01",
+      "to": "R08",
+      "direction": "forward",
+      "distance_m": 2.26,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        8,
+        9
+      ]
+    },
+    {
+      "from": "R08",
+      "to": "C02",
+      "direction": "right",
+      "distance_m": 1.48,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "connector_unmeasured",
+      "target_nearby": null,
+      "original_segments": [
+        10,
+        11
+      ]
+    },
+    {
+      "from": "C02",
+      "to": "C03",
+      "direction": "backward",
+      "distance_m": 0.8,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "connector_unmeasured",
+      "target_nearby": null,
+      "original_segments": [
+        12
+      ]
+    },
+    {
+      "from": "C03",
+      "to": "L11",
+      "direction": "right",
+      "distance_m": 1.54,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "connector_unmeasured",
+      "target_nearby": null,
+      "original_segments": [
+        13
+      ]
+    },
+    {
+      "from": "L11",
+      "to": "L03",
+      "direction": "backward",
+      "distance_m": 2.15,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        14,
+        15
+      ]
+    },
+    {
+      "from": "L03",
+      "to": "L01",
+      "direction": "right",
+      "distance_m": 2.45,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": "L-T1",
+      "original_segments": [
+        16,
+        17
+      ]
+    },
+    {
+      "from": "L01",
+      "to": "L04",
+      "direction": "forward",
+      "distance_m": 1.41,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        18
+      ]
+    },
+    {
+      "from": "L04",
+      "to": "L12",
+      "direction": "left",
+      "distance_m": 0.7,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        19
+      ]
+    },
+    {
+      "from": "L12",
+      "to": "L00",
+      "direction": "backward",
+      "distance_m": 0.53,
+      "speed_mps": 0.8,
+      "confirmed": true,
+      "source": "photo_schematic",
+      "target_nearby": null,
+      "original_segments": [
+        20
+      ]
+    }
+  ],
+  "corner_speed_mps": 0.7,
+  "entry_speed_mps": 0.5,
+  "exit_hold_s": 0.2,
+  "straight_trim_deg": 3.0
+}

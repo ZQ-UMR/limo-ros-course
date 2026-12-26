@@ -1,0 +1,18 @@
+# Local runtime only
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.pem
+*.key
+data/
+web_tasks/
+STOP_REQUEST
+config/plan.json
+config/plan.tmp
+config/web_access_pin.txt
+frozen/
+*.log
+*.bag
+*.zip
+.DS_Store

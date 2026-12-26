@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIMO 期末任务控制台</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#203d46;font:15px 'Microsoft YaHei',sans-serif}header{padding:22px 28px;background:#173f4a;color:white;display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:24px;margin:0 0 7px}h2{font-size:19px;margin:0 0 15px}.tag{padding:8px 15px;background:#315b64;border-radius:20px}main{max-width:1580px;margin:auto;padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.card{background:white;padding:20px;border-radius:14px;box-shadow:0 2px 10px #173f4a09}.wide{grid-column:1/-1}.map{overflow:auto}.map svg{width:100%;min-width:620px;display:block}.hint{font-size:13px;line-height:1.8;color:#627983}.notice{padding:12px 15px;background:#fff6df;border-left:4px solid #edb238;line-height:1.7;margin-bottom:14px}button{background:#236c80;color:white;border:none;padding:10px 15px;border-radius:7px;cursor:pointer;margin:4px}button:disabled{opacity:.4;cursor:default}.stop{background:#c43a44;font-size:18px}.secondary{background:#647a84}input[type=number]{width:92px;padding:8px;border:1px solid #cad7dd;border-radius:5px}input[type=checkbox]{accent-color:#236c80;transform:scale(1.15)}select{padding:8px;max-width:112px;border:1px solid #cad7dd;border-radius:5px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{padding:9px 7px;border-bottom:1px solid #e5edf0;text-align:left}th{background:#f2f7f8;position:sticky;top:0}.table{overflow:auto;max-height:560px}.pending{background:#fff8e8}.current{background:#ddf1f4}pre{white-space:pre-wrap;word-break:break-word;background:#f2f6f7;padding:12px;max-height:260px;overflow:auto;font-size:12px}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats div{background:#f0f6f7;border-radius:8px;padding:12px;min-width:110px}.stats strong{font-size:22px;display:block;margin-top:7px}.controls label{display:block;margin:12px 0;line-height:1.7}#message{white-space:pre-wrap;color:#994c11;min-height:26px;padding:8px}a{color:#236c80}.run{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #e5edf0}.active{fill:#ec914b!important;stroke:#a75019!important}@media(max-width:1000px){main{grid-template-columns:1fr}.wide{grid-column:1}.map svg{min-width:580px}header{padding:18px}}</style>
+<header>
+<div>
+<h1>LIMO · ROS Course</h1>
+<div>右侧停车场 → 右图 → 中间通道 → 左图 → 左侧停车场</div>
+</div>
+<span class="tag" id="mode">连接控制端…</span>
+</header>
+<main>
+<section class="card">
+<h2>场地地图与任务路线</h2>
+<div class="notice">蓝线表示你选的路线；圆点为当前分段进度投影。位置来自 IMU 和底盘速度积分，并非独立定位。左图在上、右图在下；通道向左、向上、向左，仅两个拐角，拼接口允许压黄线。</div>
+<div id="map" class="map">
+</div>
+<div class="hint">起点 R00，初始车头朝编号图下方；普通轮差速模式0，锁销插入。红锥桶只需经过附近；R03、L01 为照片中的邻近观察点，须现场确认。图中仅保留两个红锥桶，绿岛轮廓用于显示场地道路。</div>
+</section>
+<section class="card controls">
+<h2>任务控制</h2>
+<div class="notice">V5.3 虚拟车道越线仅记录，不据此停车。系统无法识别实际场地外沿或障碍物。近匀速试跑请把所有段和转弯都设为 0.18 m/s，再保存。相同设置在 0.03～0.20 m/s 时启用巡航。更高目标使用加速模式，14 cm 半径弯道目标最高约 0.21 m/s。起停、短弯、跟踪误差仍会改变速度。禁止同时运行多个控制程序。</div>
+<div class="stats">
+<div>当前状态<strong id="state">待机</strong>
+</div>
+<div>分段<strong id="segment">— / 13</strong>
+</div>
+<div>时间<strong id="elapsed">— s</strong>
+</div>
+</div>
+<p id="sensors" class="hint">离线时不读取小车状态。</p>
+<label>
+<input type="checkbox" id="geometry"> 我已核对本车尺寸、旋转净空、两图朝向、初始车头和红锥桶通过位置。</label>
+<label>
+<input type="checkbox" id="startConfirm"> 现场已清场，小车位于 R00，操作者可随时使用实体停止装置。</label>
+<button id="check">检查底盘和速度发布者</button>
+<p>从起点执行前 <input id="count" type="number" min="1" max="13" value="3"> 段 <button id="preview">检查计划</button>
+</p>
+<button id="startPrefix">手动启动所选段数</button>
+<button id="startFull">手动启动全部 13 段</button>
+<button id="stop" class="stop">停止任务</button>
+<p class="hint">同方向连接点不停；普通轮以连续圆弧通过正常转角，转弯速度可单独设置，默认0.10m/s；小半径或误差较大时自动限速；跟踪丢失及故障仍可停车。任务运行不依赖浏览器心跳；远程停止依赖网络，断网时使用实体停止装置。底盘故障、传感器超时和路径偏差保护保留。</p>
+<div id="message">
+</div>
+<pre id="previewText">尚未检查计划。</pre>
+</section>
+<section class="card wide">
+<h2>逐段方向、距离和速度 <small id="dirty" class="hint">已保存</small>
+</h2>
+<div class="notice">默认距离只适用于示例场地。请逐段校准方向、距离并勾选“已确认”。初始速度 0.12 m/s，直行可设置范围 0.02～1.00 m/s，短段会因加减速无法达到设定峰值。</div>
+<label>直行航向补偿 / °（左正右负） <input id="straightTrim" type="number" min="-5" max="5" step="0.1" value="2">
+</label>
+<p class="hint">这是直行控制补偿，原始IMU及里程计积分保持不变。入弯前逐渐减小补偿，弯中按圆弧切线控制；路线误差反馈仍会微调方向。</p>
+<label>转弯目标速度 / m·s⁻¹ <input id="cornerSpeed" type="number" min="0.03" max="1.00" step="0.01" value="0.10">
+</label>
+<p class="hint">转弯速度设置范围0.03～1.00m/s；实际弯速仍按曲率、角速度和跟踪误差限制。保存后下一次任务生效；建议先按0.10验证，0.20曾触发过转向超差保护。</p>
+<fieldset style="border:1px solid #aacac9;border-radius:10px;margin:12px 0;padding:12px;min-width:0">
+<legend>弯道衔接</legend>
+<label>入弯速度上限（m/s） <input id="entrySpeed" type="number" inputmode="decimal" min="0.03" max="1.00" step="0.01" required value="0.19">
+</label>
+<p class="hint">0.03～1.00 m/s，仅用于加速模式的标准弯。高于 0.21 可推迟部分进弯前的减速，仍受制动距离、相邻速度和转弯目标限制。14 cm 半径圆弧的目标仍不高于 0.21 m/s，高档位可能效果相同。近匀速巡航与小半径弯另行控制。</p>
+<label>出弯限速时间（秒） <input id="exitHold" type="number" inputmode="decimal" min="0" max="0.60" step="0.01" required value="0.20">
+</label>
+<p class="hint">0～0.60，设为 0 可立即开始加速。出弯航向纠偏始终保留 0.20 秒。</p>
+<button id="resetCorners">恢复这两项为 0.19 / 0.20</button>
+</fieldset>
+<button id="save">保存路线设置</button>
+<button id="export" class="secondary">导出设置</button>
+<button id="importButton" class="secondary">导入设置</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<span>统一速度 <input id="speedAll" type="number" min="0.02" max="1.00" step="0.01" value="0.20">
+<button id="applySpeed">应用到所有段</button>
+</span>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>段</th>
+<th>途经点</th>
+<th>动作</th>
+<th>距离 / m</th>
+<th>速度 / m·s⁻¹</th>
+<th>已确认</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+</div>
+</section>
+<section class="card">
+<h2>运行输出</h2>
+<pre id="log">等待任务。打开网页不会产生运动指令。</pre>
+</section>
+<section class="card">
+<h2>历史与数据下载</h2>
+<div id="runs">暂无记录</div>
+<p class="hint">每次任务保存独立的路线快照、CSV 轨迹、执行时间和退出原因。是否压线、是否碰撞需要现场观察后记录。</p>
+</section>
+</main>
+<script src="/app.js">
+</script>
+</html>
